@@ -4,7 +4,7 @@
 @import url(font.css);
 
 body {font-family: 'Pretendard', sans-serif; }
-.container{max-width: 1620px; margin: 0 auto; border: 1px solid #000;}
+.container{max-width: 1620px; margin: 0 auto;}
 
 header{height: 178px;}
 header .topset{display: flex; justify-content: space-between;}
@@ -20,11 +20,26 @@ header .baro{display: flex; gap: 25px; align-items: center; margin-right: 6.5vw;
 header .baro a{padding: 10px 0; font-size: 14px; color: #808080;}
 
 header nav{}
-header nav .gnb{display: flex; justify-content:space-between;}
-header nav .gnb li{font-size: 20px; flex-grow: 1; transition: 0.3S;}
-header nav .gnb li a{color: #05456e; padding: 25px 40px; display: flex; justify-content: center;}
 
-header nav .gnb li:hover{font-size: 24px; font-weight: bold;}
+header nav .gnb{display: flex; justify-content:space-between;}
+header nav .gnb > li{font-size: 20px; flex-grow: 1; transition: 0.3S; position: relative;}
+header nav .gnb > li > a{color: #05456e; padding: 25px 40px; display: flex; justify-content: center;}
+
+header nav .gnb > li:hover{font-size: 24px; font-weight: bold;}
+header nav .gnb > li:hover .lnb{opacity: 1; visibility: visible;}
+
+
+header nav .gnb .lnb{position: absolute; background: #fff; padding: 49px 36px; display: flex; left: 0; top: 90%; box-shadow: 4px 6px 60px rgba(0, 0, 0, 0.1); width: 130%; opacity: 0; transition: 0.3s; visibility: hidden;}  /* w130% lnb의 li의 공간이 부족해서 늘림 */
+header nav .gnb .lnb figure{padding-right: 38px; border-right:1px solid #000; display: flex; align-items: center;}   /* 왜 tac는 적용안되는지 > img와 figure의 크기 차이가 안나 티가 안 났을 거라고 유추, tac는 정렬원하는 대상의  부모에게 적용해야함 */
+header nav .gnb .lnb figure img{}
+header nav .gnb .lnb ul{display: flex; flex-wrap: wrap; gap: 17px 0; padding-left: 38px;}
+header nav .gnb .lnb ul li{font-size: 18px; width: 50%; border: 1px solid #000; box-sizing: border-box; text-align: center;}
+header nav .gnb .lnb ul li a{overflow: 5px 0; display: block;}
+
+header nav .gnb li:last-child .lnb{right: 0; left:auto; }
+/* left랑 top이 right랑 bottom 보다 우선되어서 위에 lnb에 적용된 left:0 이 우선 적용되어 right:0 이 적용안된거라 left: auto로 위 lnb의 left:0 값을 해제시켜줘야 right:0 이 적용됨 */
+
+
 
 .hero{height: 650px; background: #eee;}
 
