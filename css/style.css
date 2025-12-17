@@ -26,23 +26,122 @@ header nav .gnb > li{font-size: 20px; flex-grow: 1; transition: 0.3S; position: 
 header nav .gnb > li > a{color: #05456e; padding: 25px 40px; display: flex; justify-content: center;}
 
 header nav .gnb > li:hover{font-size: 24px; font-weight: bold;}
-header nav .gnb > li:hover .lnb{opacity: 1; visibility: visible;}
+header nav .gnb > li:hover .lnb{opacity: 1; visibility: visible;}  /* hover되면 lnb보이게, 높이를 0주고 보이게 하는 것과 비교했을 때 hover 효과 적용되는 영역이 fit되어서 이게 더 좋은 듯 */
 
 
-header nav .gnb .lnb{position: absolute; background: #fff; padding: 49px 36px; display: flex; left: 0; top: 90%; box-shadow: 4px 6px 60px rgba(0, 0, 0, 0.1); width: 130%; opacity: 0; transition: 0.3s; visibility: hidden;}  /* w130% lnb의 li의 공간이 부족해서 늘림 */
-header nav .gnb .lnb figure{padding-right: 38px; border-right:1px solid #000; display: flex; align-items: center;}   /* 왜 tac는 적용안되는지 > img와 figure의 크기 차이가 안나 티가 안 났을 거라고 유추, tac는 정렬원하는 대상의  부모에게 적용해야함 */
+header nav .gnb .lnb{position: absolute; background: #fff; padding: 49px 36px; display: flex; left: 0; top: 90%; box-shadow: 4px 6px 60px rgba(0, 0, 0, 0.1); width: 130%; opacity: 0; transition: 0.3s; visibility: hidden; z-index: 3;}  /* w130% lnb의 li의 공간이 부족해서 늘림 */
+header nav .gnb .lnb figure{padding-right: 38px; border-right:1px solid #e5e5e5; display: flex; align-items: center;}   /* 왜 tac는 적용안되는지 > img와 figure의 크기 차이가 안나 티가 안 났을 거라고 유추, tac는 정렬원하는 대상의  부모에게 적용해야함 */
 header nav .gnb .lnb figure img{}
-header nav .gnb .lnb ul{display: flex; flex-wrap: wrap; gap: 17px 0; padding-left: 38px;}
-header nav .gnb .lnb ul li{font-size: 18px; width: 50%; border: 1px solid #000; box-sizing: border-box; text-align: center;}
-header nav .gnb .lnb ul li a{overflow: 5px 0; display: block;}
+header nav .gnb .lnb ul{display: flex; flex-wrap: wrap; gap: 17px 0; padding: 5px 0 5px 38px;}
+/* li를 2열*n행으로 만들기 위해 df로 가로정렬하고 li에 너비를 50% 준 뒤 flex-wrap:wrap 해서 한 행에 li 두개만 들어가고 나머지는 줄바꿈 되게 해서 모양 만듦 */
+header nav .gnb .lnb ul li{font-size: 18px; width: 50%; box-sizing: border-box; text-align: center;}
+header nav .gnb .lnb ul li a{padding: 5px 0; display: block;}
+
+header nav .gnb .lnb li:hover{background: #183d54; border-radius: 5px;}
+header nav .gnb .lnb li:hover a{color: #fff;}
 
 header nav .gnb li:last-child .lnb{right: 0; left:auto; }
 /* left랑 top이 right랑 bottom 보다 우선되어서 위에 lnb에 적용된 left:0 이 우선 적용되어 right:0 이 적용안된거라 left: auto로 위 lnb의 left:0 값을 해제시켜줘야 right:0 이 적용됨 */
 
+.hero{height: 650px; position: relative; overflow: hidden;}
+.hero ul{width: 300%; display: flex; height: 100%; transition: 0.5s;}
+.hero ul li{width: 100%; height: 100%; overflow: hidden;}
+/* li의 width: 100%; > 부모인 ul에 shrink 기능으로 33.33% 이상(3개 기준)인 경우는(=부모보다 큰 자식의 경우) 부모의 크기에 맞춰 알아서 줄어들어서 가능한 것 
+부모보다 작게 li의 값을 주고 ul 영역의 1/3씩 차지하게 하고 싶으면 flex-glow:1; 줘서 꽉 차게 하면 됨  */
+.hero ul li:nth-child(2){background: green;}
+.hero ul li:nth-child(3){background: blue;}
+.hero ul li img{width: 100%; height: 100%; object-fit: cover; animation: heroImg 10s forwards;}
+@keyframes heroImg{
+    0% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+.hero .arrow_box{position: absolute; width: 100%; top: 50%; z-index: 2;}
+.hero .arrow_box div{position: absolute; width: 50px; height: 50px; cursor: pointer; transform: translate(0,-50%); display: flex; align-items: center; justify-content: center; color: #fff;}
+/* 구글아이콘 글자로 인식되어서 색상은 color로 바꾸면 됨 */
+.hero .arrow_box div .material-symbols-outlined{font-size: 100px; font-weight: 300;}
+.hero .arrow_box div.btn_prev{left: 100px;}
+.hero .arrow_box div.btn_prev .material-symbols-outlined{position: absolute; left: 0;}
+.hero .arrow_box div.btn_next{right: 100px;}
 
 
-.hero{height: 650px; background: #eee;}
+.hero .textbox{position: absolute; left: 50%; top: 50%; transform: translate(-130%, -50%); width: 600px;}   /* transform: translateX(); 자기크기 기준으로 x축만큼 이동   transform: translate(x축, y축); width: 600px  */
+.hero .textbox strong{font-size: 40px; color: #fff; font-weight: 700; line-height: 1.4; animation: heroText 3s forwards; display: block; position: relative; opacity: 0;}
+.hero .textbox p{font-size: 18px; color: #fff; line-height: 1.6; margin-top: 30px; animation: heroText 3s forwards; position: relative; animation-delay: 0.3s; left: 200px; opacity: 0;}
+.hero .textbox .btn{font-size: 20px; color: #fff; padding: 10px 26px; background: #f0620a; display:inline-block; margin-top: 40px; animation: heroText 3s forwards; position: relative; animation-delay: 0.6s; left:200px; opacity: 0;}
+
+@keyframes heroText{
+    0% {left: 200px; opacity: 0;}
+    100% {left: 0;  opacity: 1;}
+}
 
 .section_box{}
+.section1{}
+.section1 .container{width: 1320px; margin: 0 auto; display: flex; gap: 50px; justify-content: space-between; margin-top: 150px;}
+.section1 .container .recent_board{flex-grow: 1; width: 30%; }
+.section1 .container .recent_board h2{font-size: 32px; margin-bottom: 30px; display: flex; justify-content: space-between;}
+.section1 .container .recent_board h2 a{width: 36px; position: relative;}
+.section1 .container .recent_board h2 a::before,
+.section1 .container .recent_board h2 a::after{content: ''; position: absolute; width: 30px; height: 1px; background: #000; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: 0.2s;}
+.section1 .container .recent_board h2 a::after{transform:translate(-50%, -50%) rotate(90deg);}
+
+.section1 .container .recent_board h2 a:hover::before{transform:translate(-50%, -50%) rotate(180deg); }
+.section1 .container .recent_board h2 a:hover::after{transform:translate(-50%, -50%) rotate(270deg);}
+
+
+.section1 .container .recent_board ul{}
+.section1 .container .recent_board ul li{font-size: 20px; line-height: 40px; border-bottom: 1px solid #eee; margin-bottom: 15px; }
+.section1 .container .recent_board ul li a{display: flex; justify-content: space-between; gap: 30px;}
+.section1 .container .recent_board ul li a .title{flex-grow: 1; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;}  /* 말줄임표하려고 text-overflow ~ white-space 줌 > 이렇게 하면 너비가 넓어져서 recent_board 에 width를 30% 로 줌 */
+.section1 .container .recent_board ul li a .date{}
+
+
+
+.section2 .container{margin-top: 150px;}
+.section2 .container h2{text-align: center;}
+.section2 .container h2 strong{font-size: 32px; display: block; margin-bottom: 20px;}
+.section2 .container h2 span{font-size: 24px; color: #898989; display: block;}
+.section2 .container .content{margin-top: 60px; display: flex; justify-content: space-between; gap: 50px; flex-wrap: wrap;}
+.section2 .container .content li{flex-grow: 1; background: #000; width: 30%; height: 450px; position: relative; overflow: hidden;}
+.section2 .container .content li a img{width: 100%; height: 100%; object-fit: cover;}
+.section2 .container .content li:hover a img{transform: scale(1.1); transition: 1s;}
+.section2 .container .content li a .textbox{position: absolute; width: 100%; height: 100%; background: rgba(0, 0, 0,0.4); left: 0; top: 0; display: flex; justify-content: center; align-items: center; flex-direction: column;}
+.section2 .container .content li a .textbox strong{font-size: 24px; color: #fff; opacity: 0; transition: .3s; margin-top: 50px; margin-bottom: 20px;}
+.section2 .container .content li a .textbox p{font-size: 18px; color: #fff; opacity: 0; transition: .3s; }
+
+.section2 .container .content li a .textbox:hover strong{margin-top: 0; opacity: 1;}
+.section2 .container .content li a .textbox:hover p{opacity: 1;}
+
+.section3 .container{margin-top: 150px;}
+.section3 .container h2{font-size: 32px; margin-bottom: 60px; text-align: center;}
+.section3 .container .content{display: flex; gap: 50px;}
+.section3 .container .content li{width: 855px; height: 441px; position: relative; overflow: hidden;}
+.section3 .container .content li img{width: 100%; height: 100%; object-fit: cover; transition: 1s;}
+.section3 .container .content li:hover img{transform: scale(1.1);}
+.section3 .container .content li a .textbox{position: absolute; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); color: #fff; font-size: 24px; display: flex; justify-content: center; align-items: center; left: 0; top: 0;}
+.section3 .container .content li iframe{width: 100%; height: 100%; object-fit: cover;} 
+
+.section4{background: #064570;}
+.section4 .container{margin-top: 150px; padding: 150px 0;}
+.section4 h2{font-size: 32px; margin-bottom: 60px; text-align: center; color: #fff;}
+
+/* !!!!!!!!!!!! 그리드 방법 사용 !!!!!!!!!!!! */
+.section4 .content{display: grid; grid-template-columns:repeat(4,1fr); grid-template-rows: repeat(3,270px); gap: 50px;}
+.section4 .content li{background: #fff; border: 1px solid #000;}
+.section4 .content li a{height: 100%; padding:30px 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; gap: 50px;}
+.section4 .content li a h3{font-size: 20px; margin-bottom: 20px;}
+.section4 .content li a p{font-size: 18px;}
+
+
+.section4 .content li:nth-child(1) {grid-row: span 2;}
+.section4 .content li:nth-child(1) a{padding: 100px 20px;}
+.section4 .content li:nth-child(5) {grid-column: span 2;}
+.section4 .content li:nth-child(5) a{flex-direction: row; }
+.section4 .content li:nth-child(9) {grid-column: span 2;}
+.section4 .content li:nth-child(9) a{flex-direction: row;}
+/*grid-row: 1/3 = span2  > 1~3번째 줄 합체, span 2는 2칸 합체, 1번째 칸은 1~2줄로 구성(위변, 아래변) 2번째 칸은 2~3줄로 구성   */
 
 footer{height: 225px; background: #d9d9d9;}
+
+
+
